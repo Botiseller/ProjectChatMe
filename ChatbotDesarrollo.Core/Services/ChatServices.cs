@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Business.Entities;
 using ChatbotDesarrollo.Core.Logic;
 using ChatbotDesarrollo.Core.Manager;
@@ -37,6 +38,11 @@ namespace ChatbotDesarrollo.Core.Services
         public int MarkAsRead(int chatId)
         {
             return DefaultLogic.MarkAsRead(chatId);
+        }
+
+        public List<UnreadMessagesDto> GetUnreadMessages(DateTime from, DateTime until)
+        {
+            return DefaultLogic.GetUnreadMessages(from, until);
         }
 
         public int? GetMessageIdByExternalId(string externalId)

@@ -114,6 +114,10 @@ them even when the usual advice says otherwise.
 - **Prefer the plain shape over the defensive one.** `MensajeEnviadoPorDto From` was chosen over a nullable
   `MensajeEnviadoPorDto?` with a documented default.
 - Code comments are in Spanish, without accents, and explain **why**, not what.
+- **No success notifications.** The app does what it does correctly by default, so it never announces that something
+  went well (`toastr.success('Listo, ...')` was removed from the mail modal on review). After an action the screen just
+  changes state (the modal closes, the data shows up); only errors and warnings are surfaced. A success message is
+  only acceptable when the owner asks for it in that specific case.
 
 ### Layering rules (enforced by the owner, not just convention)
 

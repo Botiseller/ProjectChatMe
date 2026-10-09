@@ -190,8 +190,11 @@ namespace Common.Utility
                     case Common.Services.Interceptor.CustomIdentity identity:
                         user = ((Common.Services.Interceptor.CustomIdentity)(System.Threading.Thread.CurrentPrincipal.Identity)).session.Usuario.UsuarioId.ToString();
                         break;
+                    //Es el caso del WebFront: ASP.NET deja en el hilo la FormsIdentity de HttpContext.User. Su UserData es
+                    //siempre base64(JSON(Session)), porque el unico que arma el ticket es AuthenticationController.CreateState
+                    //(el "a:b:id" de antes venia del CRM y aca no se da nunca).
                     case System.Web.Security.FormsIdentity forms:
-                        user = ((System.Web.Security.FormsIdentity)System.Threading.Thread.CurrentPrincipal.Identity).Ticket.UserData.Split(':')[2];
+                        user = DeserializeObject<Business.Entities.Security.Session>(DecodeBase64String(forms.Ticket.UserData)).Usuario.UsuarioId.ToString();
                         break;
 
                 }

@@ -56,6 +56,34 @@ namespace WebApiMiddelware.Controllers
             }
         }
 
+        [Route("User/Get"), HttpGet]
+        public IHttpActionResult Get(int id)
+        {
+            try
+            {
+                return Ok(_service.get(id));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        //Guarda el usuario entero, tal como llega: quien llama hace antes el Get, cambia lo que necesita y lo manda
+        //de vuelta. Asi un dato nuevo del usuario no necesita su propio endpoint.
+        [Route("User/Save"), HttpPost]
+        public IHttpActionResult Save(User user)
+        {
+            try
+            {
+                return Ok(_service.update(user));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
 
 
     }

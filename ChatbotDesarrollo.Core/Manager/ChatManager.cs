@@ -1,4 +1,5 @@
 ﻿using Business.Entities;
+using Business.Entities.Security;
 using Framework.Core.Entity;
 using ModelChatbotDesarrollo.Core;
 using System;
@@ -260,6 +261,58 @@ namespace ChatbotDesarrollo.Core.Manager
             SaveChanges();
 
             return pendientes.Count;
+        }
+
+        //Por cada chat, cuantos mensajes del negocio el usuario todavia no leyo, contando solo los que se mandaron entre
+        //from (excluido) y until (incluido). La ventana la decide el business. Los que escribio el usuario no cuentan:
+        //esos los lee el negocio.
+        //Recorre todos los usuarios, asi que a diferencia del resto de esta clase no filtra por el de la sesion: lo
+        //llama el servicio de mensajes, que no tiene sesion.
+        public List<UnreadMessagesDto> GetUnreadMessages(DateTime from, DateTime until)
+        {
+            var pendientes = Context.Mensajes
+                .Where(x => x.Origen != (int)MensajeEnviadoPor.Usuario
+                         && x.FechaLeido == null
+                         && x.Fecha > from
+                         && x.Fecha <= until)
+                .GroupBy(x => x.Chats.ChatId)
+                .Select(g => new { ChatId = g.Key, Count = g.Count() })
+                .ToList();
+
+            var ids = pendientes.Select(x => x.ChatId).ToList();
+            var chats = Context.Chats
+                .Include(x => x.Usuarios)
+                .Include(x => x.Negocios.SubRubros.Rubros)
+                .Where(x => ids.Contains(x.ChatId))
+                .ToDictionary(x => x.ChatId);
+
+            var result = new List<UnreadMessagesDto>();
+            foreach (var p in pendientes)
+            {
+                var c = chats[p.ChatId];
+
+                //Mismo armado que UserManager.get y GetLote: las columnas mandan sobre el JSON. El mail tambien sale de
+                //la columna porque es a donde se va a avisar.
+                var user = Common.Utility.Helper.DeserializeObject<User>(c.Usuarios.Usuario) ?? new User();
+                user.UsuarioId = c.Usuarios.UsuarioId;
+                user.Nombre = c.Usuarios.Nombre;
+                user.Mail = c.Usuarios.Mail;
+
+                var shop = Common.Utility.Helper.DeserializeObject<Shop>(c.Negocios.Negocio) ?? new Shop();
+                shop.Id = c.Negocios.NegocioId;
+                shop.Nombre = c.Negocios.Nombre;
+                shop.SubRubro = ShopManager.ToSubRubro(c.Negocios.SubRubros);
+
+                result.Add(new UnreadMessagesDto()
+                {
+                    User = user,
+                    Shop = shop,
+                    Count = p.Count,
+                    ChatId = p.ChatId
+                });
+            }
+
+            return result;
         }
 
         private static Message ParseUltimoMensaje(string json)

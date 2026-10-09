@@ -4529,6 +4529,119 @@ textarea {
     color: var(--color-primary);
 }
 
+/* ---------- Sidebar angosto (nav-function-minify) ----------
+   El ancho de la columna y el corrimiento del contenido los pone el tema con la
+   clase nav-function-minify del body (_BaseLayout). Su desplegable al pasar el
+   mouse esta atado a su propio markup (.nav-menu), que este menu no usa: por eso
+   el globo con el texto se arma aca, sobre .bottom-nav__item. Mismo corte que el
+   tema (992px): abajo de eso el menu no se muestra (ver mas abajo). */
+@media (min-width: 992px) {
+    /* El tema corre el header 4.6875rem para dejarle lugar al logo del menu; aca el
+       logo vive en el header, que tiene que seguir ocupando todo el ancho. */
+    .nav-function-minify #_Header.page-header {
+        margin-left: 0;
+    }
+
+    .nav-function-minify #_MenuIzquierda .bottom-nav {
+        padding: var(--space-4) 10px;
+    }
+
+    .nav-function-minify #_MenuIzquierda .bottom-nav__item {
+        position: relative;
+        justify-content: center;
+        padding: 12px 0;
+    }
+
+    .nav-function-minify #_MenuIzquierda .bottom-nav__label,
+    .nav-function-minify #_MenuIzquierda .download-card__text {
+        display: none;
+        position: absolute;
+        top: 50%;
+        left: calc(100% + 16px);
+        z-index: 10;
+        white-space: nowrap;
+        animation: sidebar-flyout-in 0.18s ease-out;
+        transform: translateY(-50%);
+    }
+
+    .nav-function-minify #_MenuIzquierda .bottom-nav__label {
+        padding: 9px 16px;
+        border-radius: var(--radius-md);
+        background: var(--color-primary);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: var(--shadow-lg);
+    }
+
+        /* Piquito que apunta al icono, como el desplegable del tema. */
+        .nav-function-minify #_MenuIzquierda .bottom-nav__label::before,
+        .nav-function-minify #_MenuIzquierda .download-card__text::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: -6px;
+            width: 12px;
+            height: 12px;
+            background: inherit;
+            border-radius: 2px;
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+    .nav-function-minify #_MenuIzquierda .bottom-nav__item:hover .bottom-nav__label,
+    .nav-function-minify #_MenuIzquierda .bottom-nav__item:focus-visible .bottom-nav__label {
+        display: block;
+    }
+
+    /* La tarjeta de descargar la app queda solo con su icono; el texto sale como
+       globo, mas ancho y en dos renglones porque es una frase, no una etiqueta. */
+    .nav-function-minify #_MenuIzquierda .download-sidebar {
+        padding: 0 10px var(--space-2);
+    }
+
+    .nav-function-minify #_MenuIzquierda .download-card {
+        position: relative;
+        justify-content: center;
+        padding: 8px 0;
+    }
+
+        .nav-function-minify #_MenuIzquierda .download-card:hover {
+            transform: none;
+        }
+
+    .nav-function-minify #_MenuIzquierda .download-card__text {
+        width: 210px;
+        padding: 12px 14px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--color-border);
+        background: var(--color-surface-raised);
+        box-shadow: var(--shadow-lg);
+        white-space: normal;
+    }
+
+        .nav-function-minify #_MenuIzquierda .download-card__text::before {
+            border-left: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+    .nav-function-minify #_MenuIzquierda .download-card:hover .download-card__text,
+    .nav-function-minify #_MenuIzquierda .download-card:focus-visible .download-card__text {
+        display: flex;
+    }
+}
+
+@keyframes sidebar-flyout-in {
+    from { opacity: 0; margin-left: -6px; }
+    to { opacity: 1; margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-function-minify #_MenuIzquierda .bottom-nav__label,
+    .nav-function-minify #_MenuIzquierda .download-card__text {
+        animation: none;
+    }
+}
+
 /* ---------- Avatar de respaldo (sin foto real todavía) ----------
    Reemplaza al <img> del mockup con un círculo de iniciales; el tamaño y
    el radio se fijan inline por instancia porque varían según el contexto
@@ -4958,6 +5071,164 @@ body,
     color: var(--color-danger);
     font-size: 13.5px;
     font-weight: 600;
+}
+
+/* ==========================================================================
+   Modal de mail (chats.cshtml)
+   Se pide a quien entro por el link del chatbot sin mail. Reusa el campo, el
+   boton y el error del login para que se sienta parte del mismo tramite. En el
+   telefono sube como hoja desde abajo, que es donde queda el pulgar y donde el
+   teclado no lo tapa; en escritorio queda centrado.
+   ========================================================================== */
+.mail-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    /* Por encima del header y del menu del tema (z-index ~1000): si no, quedan nitidos y clickeables y el modal
+       deja de ser obligatorio. */
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+    background: var(--color-overlay);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    animation: mail-modal-fade 0.2s ease-out;
+}
+
+.mail-modal {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 32px 28px 28px;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    overflow: hidden;
+    animation: mail-modal-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+    /* Franja de marca arriba de la tarjeta: el mismo degrade violeta-menta de las historias. */
+    .mail-modal::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--story-ring);
+    }
+
+.mail-modal__icon {
+    position: relative;
+    align-self: center;
+    width: 68px;
+    height: 68px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    color: #fff;
+    background: linear-gradient(135deg, #7C4DF5, #5B2DDC);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--color-primary) 35%, transparent);
+}
+
+.mail-modal__icon-dot {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    border: 3px solid var(--color-surface);
+}
+
+.mail-modal__title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+}
+
+.mail-modal__hint {
+    margin: -4px 0 6px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+}
+
+.mail-modal__field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-subtle);
+    color: var(--color-text-tertiary);
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+    .mail-modal__field:focus-within {
+        border-color: var(--color-primary);
+        background: var(--color-surface);
+        box-shadow: 0 0 0 3px var(--color-primary-tint);
+        color: var(--color-primary);
+    }
+
+    .mail-modal__field input {
+        flex: 1;
+        min-width: 0;
+        /* 16px o mas, igual que en el login: abajo de eso Safari en iPhone hace zoom al enfocar. */
+        font-size: 16px;
+        padding: 14px 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--color-text);
+    }
+
+.mail-modal .login-button {
+    margin-top: 4px;
+}
+
+@keyframes mail-modal-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes mail-modal-in {
+    from { opacity: 0; transform: translateY(24px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 599.98px) {
+    .mail-modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .mail-modal {
+        max-width: none;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        /* La barra de inicio del iPhone no tiene que tapar el boton de guardar. */
+        padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mail-modal-backdrop,
+    .mail-modal {
+        animation: none;
+    }
 }
 
 /* ==========================================================================

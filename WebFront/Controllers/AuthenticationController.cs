@@ -101,6 +101,37 @@ namespace WebFront.Controllers
             }
         }
 
+        //Lo llama el modal de mail de chats.cshtml. Ademas de guardarlo rehace la cookie: la sesion (y con ella el
+        //sessionData de la pagina) es la que dice si el usuario tiene mail, y con la cookie vieja el modal volveria
+        //a aparecer en la proxima entrada aunque ya lo hubiera cargado.
+        //El usuario sale siempre de la sesion, nunca del request: asi nadie le cambia el mail a otro. Se trae entero y se
+        //guarda entero (User/Save), para no pisar con vacio los datos que la pantalla no conoce.
+        [HttpPost]
+        public ActionResult UpdateMail(string mail)
+        {
+            if (string.IsNullOrWhiteSpace(mail))
+                return Json(new { ok = false, error = "Necesitamos tu mail para continuar." });
+
+            try
+            {
+                var user = middlewareChatMeService.user.Get(Common.Utility.Helper.GetUserBySession());
+                user.Mail = mail.Trim();
+                user = middlewareChatMeService.user.SaveUser(user);
+
+                CreateState(new Session() { Init = DateTime.Now, Usuario = user });
+
+                return Json(new { ok = true, mail = user.Mail });
+            }
+            catch (APIException ex)
+            {
+                return Json(new { ok = false, error = ex.getErrorMessage() });
+            }
+            catch (Exception)
+            {
+                return Json(new { ok = false, error = "No pudimos guardar tu mail. Probá de nuevo." });
+            }
+        }
+
         [HttpGet]
         [AllowAnonymous]
         public ActionResult Go(string t)

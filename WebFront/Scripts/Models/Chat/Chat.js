@@ -80,6 +80,42 @@
         if (value >= grabadorClass.maxSeconds) self.StopRecording();
     });
 
+    //Modal de mail (chats.cshtml). Lo decide la sesion de la pagina (sessionData, ver _BaseLayout): quien entro por
+    //el link del chatbot no tiene mail. Al guardarlo, UpdateMail tambien rehace la cookie, asi en la proxima entrada
+    //la sesion ya lo trae y el modal no vuelve a aparecer.
+    var facAuthentication = new FactoryAuthentication();
+
+    self.showMailModal = ko.observable(!sessionData.Usuario.Mail);
+    self.mail = ko.observable('');
+    self.savingMail = ko.observable(false);
+    self.mailError = ko.observable('');
+
+    //El formato lo valida el input type="email": con un mail mal escrito el navegador no deja llegar al submit.
+    self.canSaveMail = ko.pureComputed(function () {
+        return !self.savingMail() && self.mail().trim().length > 0;
+    });
+
+    self.SaveMail = function () {
+        if (!self.canSaveMail()) return;
+
+        self.mailError('');
+        self.savingMail(true);
+
+        facAuthentication.UpdateMail(self.mail().trim()).done(function (result) {
+            if (!result.ok) {
+                self.mailError(result.error);
+                return;
+            }
+
+            sessionData.Usuario.Mail = result.mail;
+            self.showMailModal(false);
+        }).fail(function () {
+            self.mailError('No pudimos guardar tu mail. Probá de nuevo.');
+        }).always(function () {
+            self.savingMail(false);
+        });
+    };
+
     //URL de la imagen que se esta viendo en grande (visor a pantalla completa), o null si esta cerrado.
     self.viewerImage = ko.observable(null);
 

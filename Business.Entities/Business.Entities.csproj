@@ -46,6 +46,7 @@
     <Compile Include="Provider.cs" />
     <Compile Include="Rubro.cs" />
     <Compile Include="Shop.cs" />
+    <Compile Include="UnreadMessagesDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Security\LoginResult.cs" />
     <Compile Include="Security\Session.cs" />

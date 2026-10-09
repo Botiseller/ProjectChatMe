@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Business.Dto.Dtos.Chats;
 using Business.Entities;
@@ -13,5 +14,6 @@ namespace Business.Contracts.Service
         Message SendMessage(SendMessageDto request);
         int MarkAsRead(int chatId);
         Chat Get(int shopId, int userId);
+        List<UnreadMessagesDto> GetUnreadMessages(DateTime from, DateTime until);
     }
 }

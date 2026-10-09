@@ -250,5 +250,12 @@ namespace Business.Service
             return ChatbotDesarrolloServicesFacade.ChatServices.Get(shopId, userId);
         }
 
+        //Chats con mensajes del negocio que el usuario no leyo, de todos los usuarios. Lo usa el servicio de mensajes
+        //(ServiceMessageBusiness), que decide la ventana de tiempo a revisar.
+        public List<UnreadMessagesDto> GetUnreadMessages(DateTime from, DateTime until)
+        {
+            return ChatbotDesarrolloServicesFacade.ChatServices.GetUnreadMessages(from, until);
+        }
+
     }
 }

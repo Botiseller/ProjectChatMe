@@ -30,4 +30,14 @@
         });
     };
 
+    //Ya con sesion: el modal de mail de la pantalla de chats.
+    self.UpdateMail = function (mail) {
+        return $.ajax({
+            dataType: 'json',
+            type: 'POST',
+            url: '/Authentication/UpdateMail',
+            data: { mail: mail }
+        });
+    };
+
 };

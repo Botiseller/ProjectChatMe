@@ -30,6 +30,11 @@ namespace ChatbotDesarrollo.Core.Logic
         {
             return DefaultManager.MarkAsRead(chatId);
         }
+
+        public List<UnreadMessagesDto> GetUnreadMessages(DateTime from, DateTime until)
+        {
+            return DefaultManager.GetUnreadMessages(from, until);
+        }
     }
 }
 

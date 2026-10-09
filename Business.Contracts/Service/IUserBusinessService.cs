@@ -9,6 +9,7 @@ namespace Business.Contracts.Service
         User search(string userid, int providerId);
         User searchByPhone(string phone);
         User create(User user);
+        User get(int id);
         User update(User user);
 
     }

@@ -271,6 +271,28 @@ namespace Business.CallAPI.Services
 
             }
 
+            public User Get(int id)
+            {
+                return webApiChatMe.Call<User>(() => new MethodParameters
+                {
+                    Action = "Get",
+                    Controller = "User",
+                    Params = new { id }
+                });
+
+            }
+
+            public User SaveUser(User user)
+            {
+                return webApiChatMe.CallPost<User>(() => new MethodParameters
+                {
+                    Action = "Save",
+                    Controller = "User",
+                    Params = user
+                });
+
+            }
+
            
 
         }

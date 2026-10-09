@@ -60,8 +60,7 @@
     <Compile Include="Dtos\Authentication\AuthenticationDto.cs" />
     <Compile Include="Dtos\Authentication\LoginDto.cs" />
     <Compile Include="Dtos\Chats\SendMessageDto.cs" />
-    <Compile Include="Dtos\Chats\WebhookMessageDto.cs" />
-    <Compile Include="Enums\Enumeraciones.cs" />
+    <Compile Include="Dtos\Chats\WebhookMessageDto.cs" />    <Compile Include="Enums\Enumeraciones.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

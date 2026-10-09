@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>[Asunto]</title>
+<!--Mail en tablas y estilos en linea a proposito: Gmail y Outlook ignoran casi todo el CSS de <style>, flex y grid.
+    Lo de aca abajo es solo para celulares y para los clientes que lo soportan; sin esto el mail igual se ve bien.-->
+<style>
+  @media only screen and (max-width: 620px) {
+    .container { width: 100% !important; }
+    .px { padding-left: 22px !important; padding-right: 22px !important; }
+    .title { font-size: 24px !important; line-height: 31px !important; }
+    .btn a { display: block !important; }
+  }
+</style>
+</head>
+<body style="margin:0; padding:0; background-color:#F4F2FB; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
+
+<!--Preheader: el texto que muestra la bandeja de entrada al lado del asunto. No se ve dentro del mail.-->
+<div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#F4F2FB; opacity:0;">
+  [IntroTexto] y todavía no leíste sus mensajes. Entrá a ChatMe para responder.
+</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F4F2FB;">
+  <tr>
+    <td align="center" style="padding:32px 12px;">
+
+      <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px;">
+
+        <!--Marca-->
+        <tr>
+          <td align="center" style="padding:0 0 22px 0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td width="38" height="38" align="center" valign="middle" style="width:38px; height:38px; background-color:#6D3AF2; background-image:linear-gradient(135deg,#7C4DF5,#5B2DDC); border-radius:11px; font-family:Arial,Helvetica,sans-serif; font-size:20px; line-height:38px; color:#FFFFFF;">&#128172;</td>
+                <td style="padding-left:10px; font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:26px; line-height:30px; font-weight:400; color:#161122; letter-spacing:-0.5px;">chat<b style="font-weight:800; color:#6D3AF2;">me</b></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!--Tarjeta-->
+        <tr>
+          <td style="background-color:#FFFFFF; border-radius:20px; box-shadow:0 6px 24px rgba(91,45,220,0.10); overflow:hidden;">
+
+            <!--Franja de color arriba de la tarjeta: es lo primero que se ve y marca que el aviso importa.-->
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td height="6" style="height:6px; font-size:0; line-height:0; background-color:#6D3AF2; background-image:linear-gradient(90deg,#6D3AF2,#2EE6B8); border-radius:20px 20px 0 0;">&nbsp;</td>
+              </tr>
+            </table>
+
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td class="px" align="center" style="padding:38px 48px 8px 48px;">
+
+                  <!--Contador-->
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td width="84" height="84" align="center" valign="middle" style="width:84px; height:84px; background-color:#EFE9FE; border-radius:42px;">
+                        <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                          <tr>
+                            <td width="60" height="60" align="center" valign="middle" style="width:60px; height:60px; background-color:#6D3AF2; border-radius:30px; font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:26px; line-height:60px; font-weight:800; color:#FFFFFF;">[Cantidad]</td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+
+                  <!--Etiqueta-->
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:20px;">
+                    <tr>
+                      <td style="background-color:#E3FBF4; border-radius:999px; padding:6px 14px; font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:12px; line-height:16px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:#0F8A6C;">&#9679;&nbsp; Te están esperando</td>
+                    </tr>
+                  </table>
+
+                </td>
+              </tr>
+
+              <tr>
+                <td class="px" align="center" style="padding:16px 48px 0 48px;">
+                  <h1 class="title" style="margin:0; font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:28px; line-height:36px; font-weight:800; color:#161122; letter-spacing:-0.4px;">[Saludo],<br>tenés [TextoCantidad]</h1>
+                  <p style="margin:12px 0 0 0; font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:16px; line-height:24px; color:#6B6478;">
+                    [Intro] y todavía no leíste sus mensajes. Entrá ahora para ver qué te dijeron y responder.
+                  </p>
+                </td>
+              </tr>
+
+              <!--Negocio-->
+              <tr>
+                <td class="px" style="padding:24px 48px 0 48px;">
+                  <!--Una fila por negocio, armada con UnreadMessagesShop.html.-->
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    [Negocios]
+                  </table>
+                </td>
+              </tr>
+
+              <!--Boton. En tabla y con bgcolor para que Outlook lo pinte; el link ocupa todo el boton.-->
+              <tr>
+                <td class="px" align="center" style="padding:30px 48px 0 48px;">
+                  <table role="presentation" class="btn" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+                    <tr>
+                      <td align="center" bgcolor="#6D3AF2" style="background-color:#6D3AF2; border-radius:14px; box-shadow:0 6px 16px rgba(109,58,242,0.35);">
+                        <a href="[Link]" target="_blank" style="display:block; padding:17px 24px; font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:17px; line-height:22px; font-weight:700; color:#FFFFFF; text-decoration:none; border-radius:14px;">Ver mis mensajes &rarr;</a>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+
+              <!--Link a mano, por si el cliente de mail no deja tocar el boton.-->
+              <tr>
+                <td class="px" align="center" style="padding:18px 48px 36px 48px; font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:13px; line-height:19px; color:#9A93AC;">
+                  ¿El botón no funciona? Copiá este link en tu navegador:<br>
+                  <a href="[Link]" target="_blank" style="color:#6D3AF2; text-decoration:underline; word-break:break-all;">[Link]</a>
+                </td>
+              </tr>
+            </table>
+
+          </td>
+        </tr>
+
+        <!--Pie-->
+        <tr>
+          <td class="px" align="center" style="padding:24px 40px 0 40px; font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:12px; line-height:18px; color:#9A93AC;">
+            Te mandamos este aviso porque tenés mensajes sin leer en <b style="color:#6B6478;">chat<span style="color:#6D3AF2;">me</span></b>.<br>
+            Todas tus conversaciones con negocios, en un solo lugar.
+          </td>
+        </tr>
+
+      </table>
+
+    </td>
+  </tr>
+</table>
+</body>
+</html>

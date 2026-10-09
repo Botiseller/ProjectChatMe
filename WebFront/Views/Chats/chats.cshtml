@@ -227,4 +227,32 @@
         </button>
         <img class="image-viewer-image" data-bind="attr: { src: viewerImage }" />
     </div>
+
+    @* Quien entra por el link del chatbot no tiene mail, y es por donde se le va a avisar de sus chats. Se pide al
+       entrar, encima de todo, y es obligatorio: no hay boton para saltearlo y el fondo no tiene click, asi que la
+       unica salida es guardar el mail. *@
+    <div class="mail-modal-backdrop" style="display:none;" data-bind="visible: showMailModal">
+        <form class="mail-modal" role="dialog" aria-modal="true" aria-labelledby="MailModalTitle" data-bind="submit: SaveMail">
+            <div class="mail-modal__icon" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"></rect><polyline points="3.5 6.5 12 13 20.5 6.5"></polyline></svg>
+                <span class="mail-modal__icon-dot"></span>
+            </div>
+
+            <h2 class="mail-modal__title" id="MailModalTitle">¿A qué mail te avisamos?</h2>
+            <p class="mail-modal__hint">Cuando un negocio te responda te mandamos un aviso, así no te perdés ningún mensaje.</p>
+
+            <label class="mail-modal__field">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path></svg>
+                <input type="email" maxlength="120" autocomplete="email" inputmode="email" aria-label="Tu mail"
+                       placeholder="tunombre@mail.com" data-bind="textInput: mail, enable: !savingMail()" />
+            </label>
+
+            <div class="login-error" style="display:none;" data-bind="visible: mailError, text: mailError"></div>
+
+            <button type="submit" class="login-button" data-bind="enable: canSaveMail">
+                <span data-bind="visible: !savingMail()">Guardar mail</span>
+                <span style="display:none;" data-bind="visible: savingMail">Guardando...</span>
+            </button>
+        </form>
+    </div>
 </div>
