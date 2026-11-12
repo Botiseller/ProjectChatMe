@@ -1903,7 +1903,9 @@ a {
     cursor: pointer;
 }
 
+/* El color va explicito: heredado queda el gris oscuro del tema base, que en modo oscuro no se lee. */
 .chat-header__name {
+    color: var(--color-text);
     font-weight: 700;
     font-size: 14.5px;
     display: flex;
@@ -1937,6 +1939,173 @@ a {
     .chat-header__category i {
         font-size: 13px;
         line-height: 1;
+    }
+
+/* ---------- Panel del negocio (chats.cshtml) ----------
+   Por defecto tapa la conversacion: en el telefono y en escritorios chicos no entra al lado. Con lugar de sobra pasa
+   a ser una columna mas (media query de abajo). */
+.messaging-detail {
+    position: relative;
+}
+
+.shop-panel {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-4) var(--space-5);
+    background: var(--color-bg);
+    overflow-y: auto;
+}
+
+@media (min-width: 1300px) {
+    .shop-panel {
+        position: static;
+        flex: 0 0 320px;
+        border-left: 1px solid var(--color-border);
+    }
+}
+
+.shop-panel__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.shop-panel__title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.shop-panel__close {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: var(--color-bg-subtle);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+}
+
+.shop-panel__profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    text-align: center;
+}
+
+/* Vale para la foto y para el circulo con las iniciales cuando no hay foto. */
+.shop-panel__image {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    font-size: 32px;
+}
+
+/* contain y no cover: la imagen suele ser el logo del negocio, y recortado en circulo se pierde el nombre. */
+img.shop-panel__image {
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid var(--color-border);
+}
+
+.shop-panel__name {
+    margin: var(--space-1) 0 0;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.shop-panel__verified {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-primary-tint);
+    color: var(--color-primary);
+}
+
+    .shop-panel__verified svg {
+        flex-shrink: 0;
+    }
+
+    .shop-panel__verified div {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+    }
+
+    .shop-panel__verified b {
+        font-size: 13.5px;
+    }
+
+    .shop-panel__verified span {
+        font-size: 12px;
+        color: var(--color-text-secondary);
+    }
+
+.shop-panel__rows {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-subtle);
+    overflow: hidden;
+}
+
+.shop-panel__row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+    /* El tema subraya con !important todo link que abre otra pestana (a[target]:not(.btn) en app.bundle.css), y el
+       del mapa es uno. Solo se le gana con otro !important. */
+    a.shop-panel__row[target] {
+        font-weight: 400;
+        text-decoration: none !important;
+    }
+
+    .shop-panel__row + .shop-panel__row {
+        border-top: 1px solid var(--color-border);
+    }
+
+    .shop-panel__row:hover {
+        color: var(--color-text);
+        text-decoration: none;
+        background: var(--color-primary-tint);
+    }
+
+    .shop-panel__row svg {
+        flex-shrink: 0;
+        color: var(--color-primary);
+    }
+
+    .shop-panel__row div {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .shop-panel__row small {
+        font-size: 11.5px;
+        color: var(--color-text-tertiary);
+    }
+
+    .shop-panel__row span {
+        font-size: 13.5px;
+        overflow-wrap: anywhere;
     }
 
 .chat-body {
@@ -2034,6 +2203,15 @@ a {
     background: var(--color-primary);
     color: #fff;
     border-bottom-right-radius: 4px;
+}
+
+/* Links dentro del texto (ver Scripts/Entities/MessageText.js): heredan el color de la burbuja, que cambia segun quien
+   manda y, en el widget, segun el color del negocio; el subrayado es lo que los marca. Una URL larga sin espacios
+   desbordaba la burbuja, por eso se corta en cualquier caracter. */
+.bubble-text a {
+    color: inherit;
+    text-decoration: underline;
+    word-break: break-all;
 }
 
 /* Con imagen/video la leyenda ya no usa el color de remitente (violeta fuerte en "mine", superficie oscura en
@@ -2517,8 +2695,11 @@ a {
     background: var(--color-bg);
 }
 
+    /* min-width 0: un input en flex no se achica por debajo de su ancho natural (~20 caracteres). En un celular con
+       la letra agrandada eso mas los botones no entra, y el boton de enviar queda afuera de la pantalla. */
     .chat-input-bar input[type="text"] {
         flex: 1;
+        min-width: 0;
         border: 1.5px solid var(--color-border-strong);
         border-radius: var(--radius-pill);
         padding: 11px 16px;

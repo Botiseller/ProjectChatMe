@@ -19,6 +19,8 @@ namespace ModelChatbotDesarrollo.Core
         {
             this.Chats = new HashSet<Chats>();
             this.NegocioAuthentication = new HashSet<NegocioAuthentication>();
+            this.Widgets = new HashSet<Widgets>();
+            this.Derivaciones = new HashSet<Derivaciones>();
         }
     
         public int NegocioId { get; set; }
@@ -34,5 +36,9 @@ namespace ModelChatbotDesarrollo.Core
         public virtual Proveedores Proveedores { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<NegocioAuthentication> NegocioAuthentication { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Widgets> Widgets { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Derivaciones> Derivaciones { get; set; }
     }
 }

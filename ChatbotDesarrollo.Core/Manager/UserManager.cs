@@ -101,10 +101,12 @@ namespace ChatbotDesarrollo.Core.Manager
             if (u != null)
             {
                 //Las columnas mandan sobre el JSON de Usuarios.Usuario, que puede estar vacio o desactualizado: el
-                //nombre lo necesita, entre otros, el webhook que se manda al proveedor (ChatBusinessService.SendWebhook).
+                //nombre, el mail y el telefono los necesita, entre otros, el webhook que se manda al proveedor (ChatBusinessService.SendWebhook).
                 user = Common.Utility.Helper.DeserializeObject<User>(u.Usuario) ?? new User();
                 user.UsuarioId = u.UsuarioId;
                 user.Nombre = u.Nombre;
+                user.Mail = u.Mail;
+                user.Telefono = u.Telefono;
             }
             return user;
         }

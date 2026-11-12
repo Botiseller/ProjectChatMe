@@ -2,6 +2,7 @@ using Business.Entities.Security;
 using Common.Services.Interceptor;
 using Common.Utility;
 using System;
+using System.Linq;
 using System.Threading;
 using System.Web;
 using System.Web.Mvc;
@@ -32,6 +33,29 @@ namespace WebFront
         {
             var page = Request.Path;
 
+            //Con la cookie en SameSite=None (ver Application_EndRequest) el navegador la manda tambien en un POST que
+            //arme otro sitio, y ese POST mandaria mensajes en nombre del usuario. Sec-Fetch-Site lo pone el navegador
+            //y la pagina no lo puede falsificar: el widget y la app postean desde este mismo origen (same-origin), asi
+            //que solo se corta lo que viene de afuera. Un navegador viejo que no lo manda pasa como antes.
+            if (Request.HttpMethod == "POST" && Request.Headers["Sec-Fetch-Site"] == "cross-site")
+            {
+                Response.StatusCode = 403;
+                CompleteRequest();
+            }
+        }
+
+        //La cookie de login la escriben CreateState (AuthenticationController) y tambien el FormsAuthenticationModule
+        //cuando renueva el ticket, asi que se ajusta aca, a la salida, para cubrir las dos. SameSite=None para que viaje
+        //dentro del iframe del widget; y None sin Secure el navegador la descarta. En http://localhost Chrome y Firefox
+        //aceptan Secure igual, asi que en desarrollo sigue andando.
+        protected void Application_EndRequest(object sender, EventArgs e)
+        {
+            if (!Response.Cookies.AllKeys.Contains(FormsAuthentication.FormsCookieName))
+                return;
+
+            var cookie = Response.Cookies[FormsAuthentication.FormsCookieName];
+            cookie.SameSite = SameSiteMode.None;
+            cookie.Secure = true;
         }
 
         protected void Application_AuthenticateRequest(object sender, EventArgs e)

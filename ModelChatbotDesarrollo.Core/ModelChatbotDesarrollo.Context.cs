@@ -35,5 +35,7 @@ namespace ModelChatbotDesarrollo.Core
         public virtual DbSet<UsuarioProveedor> UsuarioProveedor { get; set; }
         public virtual DbSet<NegocioAuthentication> NegocioAuthentication { get; set; }
         public virtual DbSet<SmsCodes> SmsCodes { get; set; }
+        public virtual DbSet<Widgets> Widgets { get; set; }
+        public virtual DbSet<Derivaciones> Derivaciones { get; set; }
     }
 }

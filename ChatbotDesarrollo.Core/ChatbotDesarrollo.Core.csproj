@@ -66,6 +66,12 @@
     <Compile Include="Injection\EntityContextManagerChatbotDesarrollo.cs" />
     <Compile Include="Logic\ChatLogic.cs" />
     <Compile Include="Logic\ShopLogic.cs" />
+    <Compile Include="Logic\WidgetLogic.cs" />
+    <Compile Include="Manager\WidgetManager.cs" />
+    <Compile Include="Services\WidgetServices.cs" />
+    <Compile Include="Logic\DerivationLogic.cs" />
+    <Compile Include="Manager\DerivationManager.cs" />
+    <Compile Include="Services\DerivationServices.cs" />
     <Compile Include="Logic\UserLogic.cs" />
     <Compile Include="Manager\ShopManager.cs" />
     <Compile Include="Manager\SmsCodeManager.cs" />

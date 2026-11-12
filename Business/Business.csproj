@@ -192,6 +192,8 @@
     <Compile Include="Service\SecurityBusinessService.cs" />
     <Compile Include="Service\BaseService.cs" />
     <Compile Include="Service\ShopBusinessService.cs" />
+    <Compile Include="Service\WidgetBusinessService.cs" />
+    <Compile Include="Service\DerivationBusinessService.cs" />
     <Compile Include="Service\ChatBusinessService.cs" />
     <Compile Include="Service\UserBusinessService.cs" />
   </ItemGroup>

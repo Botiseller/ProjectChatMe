@@ -1,0 +1,38 @@
+@using System.Web.Optimization
+@* Layout del widget: la pantalla que va dentro del iframe que pone widget/core.js en el sitio de cada negocio. Sin
+   menu, header ni tema de SmartAdmin: solo la conversacion, con fondo transparente para que alrededor de la burbuja
+   se vea el sitio del negocio. Claro siempre (data-theme="light"): lo que rodea al widget es el sitio del negocio, no
+   ChatMe, y un panel oscuro sobre un sitio claro se veria como un error. *@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <title>@ViewBag.Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236D3AF2'/%3E%3Cpath d='M9 12.5A2.5 2.5 0 0 1 11.5 10h9a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5h-5.2L11 23.5V20h.5A2.5 2.5 0 0 1 9 17.5v-5Z' fill='white'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%232EE6B8'/%3E%3C/svg%3E">
+    @Styles.Render("~/estilo/widget")
+    @RenderSection("styles", required: false)
+</head>
+<body class="widget-body">
+    @{
+        //Igual que en _BaseLayout: la sesion sale del ticket de la cookie de login. Dentro del iframe esa cookie solo
+        //llega si el navegador deja usarla ahi (ver Models/Widget/Widget.js); si no llega, la pantalla arranca sin
+        //sesion y el clientCode queda vacio.
+        var identity = User.Identity as System.Web.Security.FormsIdentity;
+        var urlWebsocket = Common.Utility.Helper.GetWebSetingValue("WebsocketUrlChatMe");
+        var clientCode = identity == null ? string.Empty : identity.Ticket.UserData;
+    }
+    <script>
+        var websocketConfig = { url: '@Html.Raw(urlWebsocket)', clientCode: '@Html.Raw(clientCode)' };
+    </script>
+
+    @RenderBody()
+
+    @Scripts.Render("~/javascripts/widget")
+    @* Proxy de SignalR: lo que crea $.connection.chatHub (ver Entities/Websocket.js). Despues de jquery.signalR. *@
+    <script src="@Html.Raw(urlWebsocket)/signalr/hubs"></script>
+    @Scripts.Render("~/javascripts/knockout")
+    @Scripts.Render("~/javascripts/entities")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

@@ -18,6 +18,8 @@ namespace Business
             builder.RegisterType<ChatBusinessService>().As<IChatBusinessService>().EnableInterfaceInterceptors();
             builder.RegisterType<ShopBusinessService>().As<IShopBusinessService>().EnableInterfaceInterceptors();
             builder.RegisterType<UserBusinessService>().As<IUserBusinessService>().EnableInterfaceInterceptors();
+            builder.RegisterType<WidgetBusinessService>().As<IWidgetBusinessService>().EnableInterfaceInterceptors();
+            builder.RegisterType<DerivationBusinessService>().As<IDerivationBusinessService>().EnableInterfaceInterceptors();
             
         }
     }

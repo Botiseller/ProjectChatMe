@@ -27,6 +27,14 @@ namespace ChatbotDesarrollo.Core.Facade
         {
             get { return UnityFactoryClass.Resolve<ProviderServices>(); }
         }
+        public static WidgetServices WidgetServices
+        {
+            get { return UnityFactoryClass.Resolve<WidgetServices>(); }
+        }
+        public static DerivationServices DerivationServices
+        {
+            get { return UnityFactoryClass.Resolve<DerivationServices>(); }
+        }
     }
 }
 

@@ -15,6 +15,17 @@
           <Property Name="FechaInicio" Type="datetime" Nullable="false" />
           <Property Name="UltimoMensaje" Type="varchar(max)" Nullable="false" />
         </EntityType>
+        <EntityType Name="Derivaciones">
+          <Key>
+            <PropertyRef Name="DerivacionId" />
+          </Key>
+          <Property Name="DerivacionId" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="FechaCreacion" Type="datetime" Nullable="false" />
+          <Property Name="FechaApertura" Type="datetime" />
+          <Property Name="UsuarioId" Type="int" Nullable="false" />
+          <Property Name="Derivacion" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="NegocioId" Type="int" Nullable="false" />
+        </EntityType>
         <EntityType Name="Mensajes">
           <Key>
             <PropertyRef Name="MensajeId" />
@@ -110,6 +121,15 @@
           <Property Name="Telefono" Type="varchar" MaxLength="20" />
           <Property Name="FechaAlta" Type="datetime" Nullable="false" />
         </EntityType>
+        <EntityType Name="Widgets">
+          <Key>
+            <PropertyRef Name="WidgetId" />
+          </Key>
+          <Property Name="WidgetId" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="NegocioId" Type="int" Nullable="false" />
+          <Property Name="Configuracion" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Dominios" Type="varchar" MaxLength="1000" />
+        </EntityType>
         <Association Name="FK_Chats_Negocios">
           <End Role="Negocios" Type="Self.Negocios" Multiplicity="1" />
           <End Role="Chats" Type="Self.Chats" Multiplicity="*" />
@@ -130,6 +150,30 @@
               <PropertyRef Name="UsuarioId" />
             </Principal>
             <Dependent Role="Chats">
+              <PropertyRef Name="UsuarioId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Derivaciones_Negocios">
+          <End Role="Negocios" Type="Self.Negocios" Multiplicity="1" />
+          <End Role="Derivaciones" Type="Self.Derivaciones" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Negocios">
+              <PropertyRef Name="NegocioId" />
+            </Principal>
+            <Dependent Role="Derivaciones">
+              <PropertyRef Name="NegocioId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Derivaciones_Usuarios">
+          <End Role="Usuarios" Type="Self.Usuarios" Multiplicity="1" />
+          <End Role="Derivaciones" Type="Self.Derivaciones" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuarios">
+              <PropertyRef Name="UsuarioId" />
+            </Principal>
+            <Dependent Role="Derivaciones">
               <PropertyRef Name="UsuarioId" />
             </Dependent>
           </ReferentialConstraint>
@@ -218,8 +262,21 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Widgets_Negocios">
+          <End Role="Negocios" Type="Self.Negocios" Multiplicity="1" />
+          <End Role="Widgets" Type="Self.Widgets" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Negocios">
+              <PropertyRef Name="NegocioId" />
+            </Principal>
+            <Dependent Role="Widgets">
+              <PropertyRef Name="NegocioId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="Chatbot_DesarrolloModelStoreContainer">
           <EntitySet Name="Chats" EntityType="Self.Chats" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Derivaciones" EntityType="Self.Derivaciones" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Mensajes" EntityType="Self.Mensajes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="NegocioAuthentication" EntityType="Self.NegocioAuthentication" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Negocios" EntityType="Self.Negocios" Schema="dbo" store:Type="Tables" />
@@ -229,6 +286,7 @@
           <EntitySet Name="SubRubros" EntityType="Self.SubRubros" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UsuarioProveedor" EntityType="Self.UsuarioProveedor" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Usuarios" EntityType="Self.Usuarios" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Widgets" EntityType="Self.Widgets" Schema="dbo" store:Type="Tables" />
           <AssociationSet Name="FK_Chats_Negocios" Association="Self.FK_Chats_Negocios">
             <End Role="Negocios" EntitySet="Negocios" />
             <End Role="Chats" EntitySet="Chats" />
@@ -236,6 +294,14 @@
           <AssociationSet Name="FK_Chats_Usuarios" Association="Self.FK_Chats_Usuarios">
             <End Role="Usuarios" EntitySet="Usuarios" />
             <End Role="Chats" EntitySet="Chats" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Derivaciones_Negocios" Association="Self.FK_Derivaciones_Negocios">
+            <End Role="Negocios" EntitySet="Negocios" />
+            <End Role="Derivaciones" EntitySet="Derivaciones" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Derivaciones_Usuarios" Association="Self.FK_Derivaciones_Usuarios">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="Derivaciones" EntitySet="Derivaciones" />
           </AssociationSet>
           <AssociationSet Name="FK_Mensajes_Chats" Association="Self.FK_Mensajes_Chats">
             <End Role="Chats" EntitySet="Chats" />
@@ -264,6 +330,10 @@
           <AssociationSet Name="FK_UsuarioProveedor_Usuarios" Association="Self.FK_UsuarioProveedor_Usuarios">
             <End Role="Usuarios" EntitySet="Usuarios" />
             <End Role="UsuarioProveedor" EntitySet="UsuarioProveedor" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Widgets_Negocios" Association="Self.FK_Widgets_Negocios">
+            <End Role="Negocios" EntitySet="Negocios" />
+            <End Role="Widgets" EntitySet="Widgets" />
           </AssociationSet>
         </EntityContainer>
       </Schema></edmx:StorageModels>
@@ -317,6 +387,20 @@
             <End Role="NegocioAuthentication" EntitySet="NegocioAuthentication" />
           </AssociationSet>
           <EntitySet Name="SmsCodes" EntityType="Chatbot_DesarrolloModel.SmsCodes" />
+          <EntitySet Name="Widgets" EntityType="Chatbot_DesarrolloModel.Widgets" />
+          <AssociationSet Name="FK_Widgets_Negocios" Association="Chatbot_DesarrolloModel.FK_Widgets_Negocios">
+            <End Role="Negocios" EntitySet="Negocios" />
+            <End Role="Widgets" EntitySet="Widgets" />
+          </AssociationSet>
+          <EntitySet Name="Derivaciones" EntityType="Chatbot_DesarrolloModel.Derivaciones" />
+          <AssociationSet Name="FK_Derivaciones_Negocios" Association="Chatbot_DesarrolloModel.FK_Derivaciones_Negocios">
+            <End Role="Negocios" EntitySet="Negocios" />
+            <End Role="Derivaciones" EntitySet="Derivaciones" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Derivaciones_Usuarios" Association="Chatbot_DesarrolloModel.FK_Derivaciones_Usuarios">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="Derivaciones" EntitySet="Derivaciones" />
+          </AssociationSet>
           </EntityContainer>
         <EntityType Name="Chats">
           <Key>
@@ -356,6 +440,8 @@
           <NavigationProperty Name="SubRubros" Relationship="Chatbot_DesarrolloModel.FK_Negocios_SubRubros" FromRole="Negocios" ToRole="SubRubros" />
           <NavigationProperty Name="Proveedores" Relationship="Chatbot_DesarrolloModel.FK_Negocios_Proveedores" FromRole="Negocios" ToRole="Proveedores" />
           <NavigationProperty Name="NegocioAuthentication" Relationship="Chatbot_DesarrolloModel.FK_NegocioAuthentication_Negocios" FromRole="Negocios" ToRole="NegocioAuthentication" />
+          <NavigationProperty Name="Widgets" Relationship="Chatbot_DesarrolloModel.FK_Widgets_Negocios" FromRole="Negocios" ToRole="Widgets" />
+          <NavigationProperty Name="Derivaciones" Relationship="Chatbot_DesarrolloModel.FK_Derivaciones_Negocios" FromRole="Negocios" ToRole="Derivaciones" />
         </EntityType>
         <EntityType Name="Rubros">
           <Key>
@@ -387,6 +473,7 @@
           <Property Name="Telefono" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="FechaAlta" Type="DateTime" Nullable="false" Precision="3" />
           <NavigationProperty Name="UsuarioProveedor" Relationship="Chatbot_DesarrolloModel.FK_UsuarioProveedor_Usuarios" FromRole="Usuarios" ToRole="UsuarioProveedor" />
+          <NavigationProperty Name="Derivaciones" Relationship="Chatbot_DesarrolloModel.FK_Derivaciones_Usuarios" FromRole="Usuarios" ToRole="Derivaciones" />
         </EntityType>
         <Association Name="FK_Chats_Negocios">
           <End Type="Chatbot_DesarrolloModel.Negocios" Role="Negocios" Multiplicity="1" />
@@ -486,6 +573,38 @@
           <Property Name="FechaUso" Type="DateTime" Precision="3" />
           <Property Name="Intentos" Type="Int32" Nullable="false" />
         </EntityType>
+        <EntityType Name="Widgets">
+          <Key>
+            <PropertyRef Name="WidgetId" />
+          </Key>
+          <Property Name="WidgetId" Type="Guid" Nullable="false" />
+          <Property Name="Configuracion" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Dominios" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Negocios" Relationship="Chatbot_DesarrolloModel.FK_Widgets_Negocios" FromRole="Widgets" ToRole="Negocios" />
+        </EntityType>
+        <Association Name="FK_Widgets_Negocios">
+          <End Type="Chatbot_DesarrolloModel.Negocios" Role="Negocios" Multiplicity="1" />
+          <End Type="Chatbot_DesarrolloModel.Widgets" Role="Widgets" Multiplicity="*" />
+        </Association>
+        <EntityType Name="Derivaciones">
+          <Key>
+            <PropertyRef Name="DerivacionId" />
+          </Key>
+          <Property Name="DerivacionId" Type="Guid" Nullable="false" />
+          <Property Name="FechaCreacion" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="FechaApertura" Type="DateTime" Precision="3" />
+          <Property Name="Derivacion" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Usuarios" Relationship="Chatbot_DesarrolloModel.FK_Derivaciones_Usuarios" FromRole="Derivaciones" ToRole="Usuarios" />
+          <NavigationProperty Name="Negocios" Relationship="Chatbot_DesarrolloModel.FK_Derivaciones_Negocios" FromRole="Derivaciones" ToRole="Negocios" />
+        </EntityType>
+        <Association Name="FK_Derivaciones_Negocios">
+          <End Type="Chatbot_DesarrolloModel.Negocios" Role="Negocios" Multiplicity="1" />
+          <End Type="Chatbot_DesarrolloModel.Derivaciones" Role="Derivaciones" Multiplicity="*" />
+        </Association>
+        <Association Name="FK_Derivaciones_Usuarios">
+          <End Type="Chatbot_DesarrolloModel.Usuarios" Role="Usuarios" Multiplicity="1" />
+          <End Type="Chatbot_DesarrolloModel.Derivaciones" Role="Derivaciones" Multiplicity="*" />
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -656,6 +775,49 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Widgets">
+            <EntityTypeMapping TypeName="Chatbot_DesarrolloModel.Widgets">
+              <MappingFragment StoreEntitySet="Widgets">
+                <ScalarProperty Name="Dominios" ColumnName="Dominios" />
+                <ScalarProperty Name="Configuracion" ColumnName="Configuracion" />
+                <ScalarProperty Name="WidgetId" ColumnName="WidgetId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="FK_Widgets_Negocios" TypeName="Chatbot_DesarrolloModel.FK_Widgets_Negocios" StoreEntitySet="Widgets">
+            <EndProperty Name="Widgets">
+              <ScalarProperty Name="WidgetId" ColumnName="WidgetId" />
+            </EndProperty>
+            <EndProperty Name="Negocios">
+              <ScalarProperty Name="NegocioId" ColumnName="NegocioId" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <EntitySetMapping Name="Derivaciones">
+            <EntityTypeMapping TypeName="Chatbot_DesarrolloModel.Derivaciones">
+              <MappingFragment StoreEntitySet="Derivaciones">
+                <ScalarProperty Name="Derivacion" ColumnName="Derivacion" />
+                <ScalarProperty Name="FechaApertura" ColumnName="FechaApertura" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+                <ScalarProperty Name="DerivacionId" ColumnName="DerivacionId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="FK_Derivaciones_Negocios" TypeName="Chatbot_DesarrolloModel.FK_Derivaciones_Negocios" StoreEntitySet="Derivaciones">
+            <EndProperty Name="Derivaciones">
+              <ScalarProperty Name="DerivacionId" ColumnName="DerivacionId" />
+            </EndProperty>
+            <EndProperty Name="Negocios">
+              <ScalarProperty Name="NegocioId" ColumnName="NegocioId" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="FK_Derivaciones_Usuarios" TypeName="Chatbot_DesarrolloModel.FK_Derivaciones_Usuarios" StoreEntitySet="Derivaciones">
+            <EndProperty Name="Derivaciones">
+              <ScalarProperty Name="DerivacionId" ColumnName="DerivacionId" />
+            </EndProperty>
+            <EndProperty Name="Usuarios">
+              <ScalarProperty Name="UsuarioId" ColumnName="UsuarioId" />
+            </EndProperty>
+          </AssociationSetMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

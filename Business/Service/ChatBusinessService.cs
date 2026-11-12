@@ -192,7 +192,9 @@ namespace Business.Service
                         From = new WebhookMessageContactDto()
                         {
                             Id = ExternalUser,
-                            Name = c.User.Nombre
+                            Name = c.User.Nombre,
+                            Phone = c.User.Telefono,
+                            Email = c.User.Mail
                         },
                         To = new WebhookMessageContactDto()
                         {

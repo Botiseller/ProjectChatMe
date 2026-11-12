@@ -164,6 +164,8 @@
     <Compile Include="Service\IUserBusinessService.cs" />
     <Compile Include="Service\INegocioBusinessService.cs" />
     <Compile Include="Service\IChatBusinessService.cs" />
+    <Compile Include="Service\IWidgetBusinessService.cs" />
+    <Compile Include="Service\IDerivationBusinessService.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />

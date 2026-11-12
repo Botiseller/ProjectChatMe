@@ -7,35 +7,37 @@
         var deferred = $.Deferred();
 
         facChat.GetLote(lote).done(function (result) {
-            var chats = (result || []).map(function (item) {
-                var shop = item.Shop || {};
-                var c = new Chats();
-                c.id(shop.Id);
-                c.chatId(item.Id);
-                c.data = item;
-                c.name(shop.Nombre ? shop.Nombre : 'Negocio');
-                c.initials(c.name().substring(0, 2).toUpperCase());
-                c.avatarClass(avatarClassFor(c.name()));
-                c.image(shop.Image);
-                c.phone(shop.Phone);
-                c.address(shop.Address);
-                c.location(shop.Location);
-                c.mail(shop.Mail);
-                //El nombre lo pone el subrubro y el icono el rubro que tiene adentro (ver Business.Entities/Rubro.cs).
-                c.category(shop.SubRubro ? shop.SubRubro.Nombre : null);
-                c.categoryIcon(shop.SubRubro && shop.SubRubro.Rubro ? toFontAwesome5(shop.SubRubro.Rubro.Icono) : null);
-                c.lastMessage(item.LastMessage);
-                c.preview(item.LastMessage ? lastMessagePreview(item.LastMessage.Detail) : '');
-                c.time(formatLastMessageDate(item.LastMessage ? item.LastMessage.Date : null));
-                return c;
-            });
-
-            deferred.resolve(chats);
+            deferred.resolve((result || []).map(me.ToChat));
         }).fail(function (jqXHR, textStatus, errorThrown) {
             deferred.reject(jqXHR, textStatus, errorThrown);
         });
 
         return deferred.promise();
+    };
+
+    //Un Chat del server (Business.Entities.Chat) listo para mostrar. Lo usan la lista de chats (GetLote, uno por fila)
+    //y el widget, que recibe el suyo de Widget/Open.
+    me.ToChat = function (item) {
+        var shop = item.Shop || {};
+        var c = new Chats();
+        c.id(shop.Id);
+        c.chatId(item.Id);
+        c.data = item;
+        c.name(shop.Nombre ? shop.Nombre : 'Negocio');
+        c.initials(c.name().substring(0, 2).toUpperCase());
+        c.avatarClass(avatarClassFor(c.name()));
+        c.image(shop.Image);
+        c.phone(shop.Phone);
+        c.address(shop.Address);
+        c.location(shop.Location);
+        c.mail(shop.Mail);
+        //El nombre lo pone el subrubro y el icono el rubro que tiene adentro (ver Business.Entities/Rubro.cs).
+        c.category(shop.SubRubro ? shop.SubRubro.Nombre : null);
+        c.categoryIcon(shop.SubRubro && shop.SubRubro.Rubro ? toFontAwesome5(shop.SubRubro.Rubro.Icono) : null);
+        c.lastMessage(item.LastMessage);
+        c.preview(item.LastMessage ? lastMessagePreview(item.LastMessage.Detail) : '');
+        c.time(formatLastMessageDate(item.LastMessage ? item.LastMessage.Date : null));
+        return c;
     };
 
     //Trae una pagina de mensajes del chat (chatId) lista para mostrar, del mas viejo al mas nuevo.

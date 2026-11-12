@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Widget (Views/Widget/Widget.cshtml)
+   Va dentro del iframe que pone widget/core.js en el sitio del negocio. El
+   iframe tiene el tamano de lo que se ve: cerrado, la burbuja; abierto, el
+   panel. Por eso todo ocupa el 100% y el fondo es transparente: alrededor de
+   la burbuja tiene que verse el sitio del negocio.
+   El color del negocio llega en --color-primary (y el texto que va encima en
+   --color-on-primary), desde un <style> de la vista. Los tonos derivados se
+   calculan aca a partir de el, en vez de los fijos de tokens.css.
+   ========================================================================== */
+:root {
+    --color-primary-hover: color-mix(in srgb, var(--color-primary) 88%, #000);
+    --color-primary-active: color-mix(in srgb, var(--color-primary) 78%, #000);
+    --color-primary-tint: color-mix(in srgb, var(--color-primary) 12%, #fff);
+    --color-primary-tint-strong: color-mix(in srgb, var(--color-primary) 24%, #fff);
+    /* Sin esto, con un color-scheme distinto al del sitio que lo embebe, el navegador pinta el iframe opaco. */
+    color-scheme: normal;
+}
+
+html,
+body.widget-body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: transparent;
+    font-family: var(--font-sans);
+}
+
+.widget {
+    height: 100%;
+}
+
+/* ---------- Burbuja (cerrado) ---------- */
+.widget-launcher {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    cursor: pointer;
+    padding: 0;
+}
+
+    .widget-launcher:hover {
+        background: var(--color-primary-hover);
+    }
+
+/* El icono del negocio ocupa toda la burbuja, recortado en circulo: es su marca, no un dibujito sobre el color. Si la
+   imagen tiene transparencia, se ve el color del widget detras. */
+.widget-launcher__icon {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Lo que llego con el panel cerrado. Adentro de la burbuja y no colgando afuera: el iframe cerrado mide lo mismo
+   que la burbuja, y lo que se salga no se ve. */
+.widget-launcher__badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--color-danger);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+}
+
+/* ---------- Panel (abierto) ---------- */
+.widget-panel {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg);
+    overflow: hidden;
+}
+
+.widget-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 14px 14px 16px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    flex-shrink: 0;
+}
+
+.widget-header__logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+.widget-header__logo--initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.widget-header__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.widget-header__title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.widget-header__status {
+    font-size: 12.5px;
+    opacity: 0.85;
+}
+
+.widget-header__close {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+    .widget-header__close:hover {
+        background: color-mix(in srgb, var(--color-on-primary) 15%, transparent);
+    }
+
+.widget .chat-screen {
+    flex: 1;
+    min-height: 0;
+}
+
+/* En la app el fondo de la conversacion es el de la pagina; aca la pagina es transparente. */
+.widget .chat-body {
+    background: var(--color-bg);
+}
+
+/* El texto sobre el color del negocio: blanco o negro segun el color (ver Widget.cshtml), y no siempre blanco. */
+.widget .bubble-row.is-mine .bubble:not(.has-media),
+.widget .bubble-row.is-mine .voice-note__play,
+.widget .chat-icon-btn.send,
+.widget .login-button {
+    color: var(--color-on-primary);
+}
+
+/* ---------- Login adentro del chat ---------- */
+.widget-login {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    background: var(--color-bg);
+    overflow-y: auto;
+}
+
+.widget-login__lede {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+}
+
+.widget-login .login-title {
+    font-size: 20px;
+}
+
+/* ---------- Navegador sin cookie en el iframe: se sigue en ChatMe ---------- */
+.widget-externo {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-4);
+    overflow-y: auto;
+}
+
+.widget-externo__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    text-align: center;
+}
+
+    .widget-externo__card p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--color-text-secondary);
+    }
+
+.widget-externo__button {
+    display: block;
+    text-decoration: none;
+}
+
+    .widget-externo__button:hover {
+        color: var(--color-on-primary);
+        text-decoration: none;
+        background: var(--color-primary-hover);
+    }
+
+/* ---------- Pie ---------- */
+.widget-footer {
+    flex-shrink: 0;
+    padding: 6px;
+    text-align: center;
+    font-size: 11px;
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+}
+
+    .widget-footer a {
+        color: var(--color-text-tertiary);
+        text-decoration: none;
+    }
+
+    /* La marca va siempre con los colores de ChatMe, no con los del negocio. */
+    .widget-footer b {
+        color: var(--color-text-secondary);
+    }
+
+        .widget-footer b span {
+            color: #6D3AF2;
+        }

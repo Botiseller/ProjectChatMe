@@ -19,6 +19,7 @@ namespace ModelChatbotDesarrollo.Core
         {
             this.Chats = new HashSet<Chats>();
             this.UsuarioProveedor = new HashSet<UsuarioProveedor>();
+            this.Derivaciones = new HashSet<Derivaciones>();
         }
     
         public int UsuarioId { get; set; }
@@ -32,5 +33,7 @@ namespace ModelChatbotDesarrollo.Core
         public virtual ICollection<Chats> Chats { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UsuarioProveedor> UsuarioProveedor { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Derivaciones> Derivaciones { get; set; }
     }
 }

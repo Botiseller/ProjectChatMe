@@ -168,6 +168,8 @@
     <Compile Include="Areas\HelpPage\XmlDocumentationProvider.cs" />
     <Compile Include="Controllers\BaseController.cs" />
     <Compile Include="Controllers\ShopController.cs" />
+    <Compile Include="Controllers\WidgetController.cs" />
+    <Compile Include="Controllers\DerivationController.cs" />
     <Compile Include="Controllers\MessageController.cs" />
     <Compile Include="Controllers\AuthenticationController.cs" />
     <Compile Include="Global.asax.cs">
@@ -176,6 +178,9 @@
     <Compile Include="Models\Message\MessageRequest.cs" />
     <Compile Include="Models\Message\MessageResponse.cs" />
     <Compile Include="Models\Shop\ShopResponse.cs" />
+    <Compile Include="Models\Widget\WidgetRequest.cs" />
+    <Compile Include="Models\Widget\WidgetResponse.cs" />
+    <Compile Include="Models\Derivation\DerivationResponse.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

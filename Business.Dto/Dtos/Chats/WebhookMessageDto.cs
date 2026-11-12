@@ -20,6 +20,9 @@ namespace Business.Dto.Dtos.Chats
         public string Id { get; set; }
         public string Name { get; set; }
 
+        //Solo se cargan en From (el usuario): son los datos del lead que el proveedor necesita para contactarlo.
+        public string Phone { get; set; }
+        public string Email { get; set; }
 
     }
 

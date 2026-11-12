@@ -143,6 +143,7 @@
     <Compile Include="Controllers\NewsController.cs" />
     <Compile Include="Controllers\FeedController.cs" />
     <Compile Include="Controllers\ChatsController.cs" />
+    <Compile Include="Controllers\WidgetController.cs" />
     <Compile Include="Controllers\AuthenticationController.cs" />
     <Compile Include="Controllers\BaseController.cs" />
     <Compile Include="Controllers\IndexController.cs" />
@@ -155,6 +156,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\site\styles.css" />
+    <Content Include="Content\site\widget.css" />
+    <Content Include="widget\core.js" />
     <Content Include="Content\site\site.css" />
     <Content Include="Content\site\tokens.css" />
     <Content Include="Css\app.bundle-rtl.css" />
@@ -665,7 +668,9 @@
     <Content Include="Media\video\cc.mp4" />
     <Content Include="Scripts\Entities\Archivo.js" />
     <Content Include="Scripts\Entities\AudioPlayer.js" />
+    <Content Include="Scripts\Entities\MessageText.js" />
     <Content Include="Scripts\Entities\Chat.js" />
+    <Content Include="Scripts\Entities\Conversacion.js" />
     <Content Include="Scripts\Entities\Grabador.js" />
     <Content Include="Scripts\Entities\Websocket.js" />
     <Content Include="Scripts\Site\Websocket.Site.js" />
@@ -674,12 +679,14 @@
     <Content Include="Scripts\Entities\Emoji.js" />
     <Content Include="Scripts\Enums\Enums.js" />
     <Content Include="Scripts\Factorys\FactoryChat.js" />
+    <Content Include="Scripts\Factorys\FactoryWidget.js" />
     <Content Include="Scripts\Factorys\FactoryAuthentication.js" />
     <Content Include="Scripts\Factorys\FactoryShared.js" />
     <Content Include="Scripts\Models\Authentication\Authentication.js" />
     <Content Include="Scripts\Models\Feed\Feed.js" />
     <Content Include="Scripts\Models\News\News.js" />
     <Content Include="Scripts\Models\Chat\Chat.js" />
+    <Content Include="Scripts\Models\Widget\Widget.js" />
     <Content Include="Scripts\Models\Index\Index.js" />
     <Content Include="Scripts\Sammy\Main.Sammy.js" />
     <Content Include="Scripts\Site\site.js" />
@@ -1016,6 +1023,10 @@
     <Content Include="Views\_BaseLayout.cshtml" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Views\_LoginLayout.cshtml" />
+    <Content Include="Views\_WidgetLayout.cshtml" />
+    <Content Include="Views\Widget\Widget.cshtml" />
+    <Content Include="Views\Shared\_Conversacion.cshtml" />
+    <Content Include="Views\Shared\_LoginPasos.cshtml" />
     <Content Include="Views\Shared\Modal\ModalSubirArchivo.cshtml" />
     <Content Include="Views\Shared\Modal\ModalEmojis.cshtml" />
     <Content Include="Views\Shared\Modal\ModalVarsConsts.cshtml" />
@@ -1023,6 +1034,7 @@
     <Content Include="Views\Shared\_Loading.cshtml" />
     <Content Include="Views\Index\Index.cshtml" />
     <Content Include="Views\Authentication\NotLoggin.cshtml" />
+    <Content Include="Views\Authentication\AbrirNavegador.cshtml" />
     <Content Include="Views\Chats\chats.cshtml" />
     <Content Include="Views\Feed\feed.cshtml" />
     <Content Include="Views\News\news.cshtml" />

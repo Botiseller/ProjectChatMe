@@ -134,12 +134,27 @@ namespace WebFront.Controllers
 
         [HttpGet]
         [AllowAnonymous]
-        public ActionResult Go(string t)
+        public ActionResult Go(Guid? id, string t)
+        {
+            //El boton del mensaje de WhatsApp abre el link en el navegador de WhatsApp, con cookies aparte: la sesion
+            //quedaria ahi y el usuario la pierde apenas sale. Aca no se loguea nada: la pagina salta al navegador del
+            //celular con /open y el mismo id o t (o sigue a /open ahi mismo si no se puede), y el ingreso lo hace /open.
+            ViewBag.UrlOpen = id.HasValue ? "/open/" + id.Value : "/open?t=" + Uri.EscapeDataString(t ?? string.Empty);
+            return View("AbrirNavegador");
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public ActionResult Open(Guid? id, string t)
         {
             AuthenticationDto payload;
             try
             {
-                var json = Common.Utility.Helper.DecodeBase64String(t);
+                //Los links nuevos traen el id de la derivacion (v1/Derivation de la API publica) y el objeto se busca
+                //guardado; los que ya se mandaron con ?t= lo siguen trayendo entero. De aca en mas el camino es el mismo.
+                var json = id.HasValue
+                    ? middlewareChatMeService.derivation.Open(id.Value).Content
+                    : Common.Utility.Helper.DecodeBase64String(t);
                 payload = JsonConvert.DeserializeObject<AuthenticationDto>(json);
 
                 //validar auth
@@ -244,6 +259,7 @@ namespace WebFront.Controllers
 
             //Sin Expires la cookie es de sesion del navegador y se borra al cerrarlo (en el celular, cada vez que el
             //sistema cierra la app), aunque el ticket diga 30 dias.
+            //SameSite y Secure no van aca: los pone Application_EndRequest (Global.asax) a toda cookie de login.
             HttpCookie cookie = new HttpCookie(FormsAuthentication.FormsCookieName, hash)
             {
                 HttpOnly = true, // cookie not available in javascript.

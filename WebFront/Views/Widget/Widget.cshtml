@@ -1,0 +1,136 @@
+﻿@using System.Globalization
+@using System.Web.Optimization
+@model Business.Entities.Widget
+
+@{
+    Layout = "~/Views/_WidgetLayout.cshtml";
+    ViewBag.Title = Model.Configuracion.Titulo;
+
+    var configuracion = Model.Configuracion;
+
+    //El color se vuelve a armar desde los numeros y no se copia tal cual: va adentro de un <style>, y asi lo unico que
+    //puede llegar ahi es un #RRGGBB. Si no se entiende, queda el violeta de ChatMe.
+    //El texto que va encima es blanco o casi negro segun que tan claro sea el color (luminancia relativa, la de WCAG):
+    //un negocio con color amarillo no puede terminar con texto blanco ilegible.
+    int rgb;
+    var hex = (configuracion.Color ?? string.Empty).TrimStart('#');
+    if (hex.Length != 6 || !int.TryParse(hex, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out rgb))
+    {
+        rgb = 0x6D3AF2;
+    }
+
+    Func<int, double> canal = c => { var v = c / 255.0; return v <= 0.03928 ? v / 12.92 : Math.Pow((v + 0.055) / 1.055, 2.4); };
+    var luminancia = 0.2126 * canal((rgb >> 16) & 0xFF) + 0.7152 * canal((rgb >> 8) & 0xFF) + 0.0722 * canal(rgb & 0xFF);
+    var color = "#" + rgb.ToString("X6");
+    var textoSobreColor = luminancia > 0.45 ? "#161122" : "#FFFFFF";
+
+    var iniciales = Model.Shop.Nombre.Trim().Substring(0, Math.Min(2, Model.Shop.Nombre.Trim().Length)).ToUpper();
+
+    //Lo que la pantalla necesita del widget. EscapeHtml: va adentro de un <script>, y un nombre con "</script>" lo
+    //cortaria.
+    var datos = Newtonsoft.Json.JsonConvert.SerializeObject(new
+    {
+        key = Model.Id,
+        bienvenida = configuracion.Bienvenida,
+        posicion = configuracion.Posicion,
+        //Con la forma de un Chat del server, para que ChatClass.ToChat lo arme igual que uno real.
+        chat = new { Id = 0, Shop = Model.Shop }
+    }, new Newtonsoft.Json.JsonSerializerSettings { StringEscapeHandling = Newtonsoft.Json.StringEscapeHandling.EscapeHtml });
+}
+
+@section styles
+{
+    <style>
+        :root {
+            --color-primary: @color;
+            --color-on-primary: @textoSobreColor;
+        }
+    </style>
+}
+
+@section scripts
+{
+    <script>
+        var widgetConfig = @Html.Raw(datos);
+    </script>
+    @Scripts.Render("~/Scripts" + Common.Utility.Helper.getVersionScript() + "/Models/Authentication/Authentication.js")
+    @Scripts.Render("~/Scripts" + Common.Utility.Helper.getVersionScript() + "/Models/Widget/Widget.js")
+}
+
+<div id="Widget" class="widget" data-bind="css: { 'is-open': abierto, 'is-page': pagina }">
+
+    @* Cerrado, el iframe es del tamano de esta burbuja (ver widget/core.js). *@
+    <button type="button" class="widget-launcher" style="display:none;" aria-label="Abrir el chat" data-bind="visible: !abierto(), click: Abrir">
+        @if (!string.IsNullOrWhiteSpace(configuracion.Icono))
+        {
+            <img class="widget-launcher__icon" src="@configuracion.Icono" alt="" />
+        }
+        else
+        {
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        }
+        <span class="widget-launcher__badge" style="display:none;" data-bind="visible: noLeidos() > 0, text: noLeidos"></span>
+    </button>
+
+    <section class="widget-panel" style="display:none;" data-bind="visible: abierto">
+        <header class="widget-header">
+            @if (!string.IsNullOrWhiteSpace(configuracion.Logo))
+            {
+                <img class="widget-header__logo" src="@configuracion.Logo" alt="" />
+            }
+            else
+            {
+                <span class="widget-header__logo widget-header__logo--initials">@iniciales</span>
+            }
+            <div class="widget-header__info">
+                <div class="widget-header__title">@configuracion.Titulo</div>
+                <div class="widget-header__status">Te respondemos por acá</div>
+            </div>
+            <button type="button" class="widget-header__close" aria-label="Cerrar el chat" title="Cerrar" data-bind="visible: !pagina, click: Cerrar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+        </header>
+
+        @* El navegador no deja usar la cookie de ChatMe dentro del iframe (Safari, Firefox, incognito): el chat se
+           abre en una pestana de ChatMe, donde la sesion es la de siempre y la conversacion queda guardada. *@
+        <div class="widget-externo" style="display:none;" data-bind="visible: modo() === 'externo'">
+            <div class="bubble-row is-theirs">
+                <div class="bubble-group">
+                    <div class="bubble"><span data-bind="text: bienvenida"></span></div>
+                </div>
+            </div>
+            <div class="widget-externo__card">
+                <p>Seguí la conversación en ChatMe: ahí queda guardada y te avisamos cuando te respondan.</p>
+                <a class="login-button widget-externo__button" target="_blank" rel="noopener" href="/chat/@Model.Id">Chatear con @Model.Shop.Nombre</a>
+            </div>
+        </div>
+
+        <div class="chat-screen" style="display:none;" data-bind="visible: modo() === 'chat', event: { dragover: OnDragOver, dragleave: OnDragLeave, drop: OnDrop }">
+            <div class="chat-dropzone" style="display:none;" data-bind="visible: dragOver">
+                <div class="chat-dropzone__box">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    <p>Soltá el archivo para adjuntarlo</p>
+                </div>
+            </div>
+
+            @{ Html.RenderPartial("_Conversacion", new ViewDataDictionary { { "Bienvenida", true } }); }
+
+            @* El login se pide aca adentro, sobre el chat y no como mensajes: el visitante escribio y toco enviar, y su
+               mensaje sale apenas confirma el telefono. *@
+            <div class="widget-login scroll-soft" style="display:none;" data-bind="visible: pidiendoLogin">
+                <button type="button" class="login-back" data-bind="click: CancelarLogin">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Volver al chat
+                </button>
+                <p class="widget-login__lede">Para mandarle tu mensaje a <b>@Model.Shop.Nombre</b>, confirmá tu teléfono. Así no perdés la conversación y te avisamos cuando te respondan.</p>
+                <div data-bind="with: login">
+                    @{ Html.RenderPartial("_LoginPasos"); }
+                </div>
+            </div>
+        </div>
+
+        <footer class="widget-footer">
+            <a href="/" target="_blank" rel="noopener">Hecho con <b>chat<span>me</span></b></a>
+        </footer>
+    </section>
+</div>

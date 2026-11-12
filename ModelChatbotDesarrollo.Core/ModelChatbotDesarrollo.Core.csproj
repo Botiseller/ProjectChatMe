@@ -96,6 +96,12 @@
     <Compile Include="SmsCodes.cs">
       <DependentUpon>ModelChatbotDesarrollo.tt</DependentUpon>
     </Compile>
+    <Compile Include="Widgets.cs">
+      <DependentUpon>ModelChatbotDesarrollo.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Derivaciones.cs">
+      <DependentUpon>ModelChatbotDesarrollo.tt</DependentUpon>
+    </Compile>
     <Compile Include="SubRubros.cs">
       <DependentUpon>ModelChatbotDesarrollo.tt</DependentUpon>
     </Compile>

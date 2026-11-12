@@ -18,9 +18,8 @@ $(document).ready(function () {
 
         var aLaVista = document.visibilityState === 'visible';
 
-        //ChatViewModel lo publica Models/Chat/Chat.js y solo existe estando en la pantalla del chat.
-        var vm = window.ChatViewModel;
-        var chatAbierto = !!(vm && vm.selectedChat() && vm.selectedChat().chatId() === notificacion.ChatId);
+        //ChatAbiertoId lo publica la conversacion (Entities/Conversacion.js), en cualquier pantalla que tenga una.
+        var chatAbierto = window.ChatAbiertoId === notificacion.ChatId;
 
         //Solo se calla si el usuario lo esta viendo de verdad: con el chat abierto el mensaje le aparece solo en
         //pantalla. Si la pestana esta en segundo plano no vio nada, aunque el chat este abierto.

@@ -38,14 +38,15 @@ namespace ChatbotDesarrollo.Core.Manager
                         Origen = (int)x.From.From,
                         ExternalId = x.externalId
                     });
+
+                    //UltimoMensaje guarda el Message (Business.Entities) completo, igual que Mensajes.Mensaje; no la entidad
+                    //EF Mensajes. Solo cambia con un mensaje que se agrega: al volver a entrar por el link llega otra vez el
+                    //mismo historial, y pisarlo con eso mostraba en la lista una fecha que no es la de ningun mensaje.
+                    c.UltimoMensaje = Common.Utility.Helper.SerializeObjectSimple(x);
                 }
             }
 
-            //UltimoMensaje guarda el Message (Business.Entities) completo, igual que Mensajes.Mensaje; no la entidad EF Mensajes.
-            var ultimo = chat.Messages.LastOrDefault();
-            if (ultimo != null)
-                c.UltimoMensaje = Common.Utility.Helper.SerializeObjectSimple(ultimo);
-            else if (c.UltimoMensaje == null)
+            if (c.UltimoMensaje == null)
                 c.UltimoMensaje = string.Empty;
 
             Context.Chats.AddOrUpdate(c);
@@ -130,7 +131,10 @@ namespace ChatbotDesarrollo.Core.Manager
                 //(no vuelve a pedirse con ShopManager.get), asi que el subrubro y su rubro tienen que venir en esta query.
                 .Include(x => x.Negocios.SubRubros.Rubros)
                 .Where(x => x.Usuarios.UsuarioId == userId)
-                .OrderByDescending(x => x.FechaInicio)
+                //Como WhatsApp: arriba el chat con el ultimo mensaje, mandado o recibido. Un chat sin mensajes cuenta
+                //desde que se creo. El ChatId desempata para que el paginado no repita ni saltee chats con la misma fecha.
+                .OrderByDescending(x => x.Mensajes.Max(m => (DateTime?)m.Fecha) ?? x.FechaInicio)
+                .ThenByDescending(x => x.ChatId)
                 .Skip(20 * lote)
                 .Take(20)
                 .ToList();

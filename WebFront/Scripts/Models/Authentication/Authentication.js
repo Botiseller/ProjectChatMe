@@ -1,7 +1,23 @@
-﻿function LoginVM() {
+﻿//alEntrar es que hacer cuando el usuario termina de loguearse. El widget pasa la suya, porque se queda donde esta y
+//manda el mensaje que el usuario habia escrito. Sin ella, es la pantalla de login y se va a donde la mandaron.
+function LoginVM(alEntrar) {
     var self = this;
 
     var facAuthentication = new FactoryAuthentication();
+
+    //ReturnUrl lo agrega ASP.NET al mandar al login a alguien sin sesion (por ejemplo, desde el link "chat/{key}" del
+    //widget). Solo se sigue si es una ruta de este sitio: si no, cualquiera podria armar un link de login que termine
+    //en otra pagina.
+    function entrar() {
+        if (alEntrar) {
+            alEntrar();
+            return;
+        }
+
+        var returnUrl = new URLSearchParams(location.search).get('ReturnUrl');
+        var local = returnUrl && returnUrl.charAt(0) === '/' && returnUrl.charAt(1) !== '/' && returnUrl.charAt(1) !== '\\';
+        location.href = local ? returnUrl : '/chats';
+    }
 
     //Cuanto hay que esperar para pedir otro SMS. Cada uno cuesta plata y el anterior puede estar por llegar.
     var segundosReenvio = 45;
@@ -113,7 +129,7 @@
             }
 
             if (!result.needsProfile) {
-                location.href = '/chats';
+                entrar();
                 return;
             }
 
@@ -145,7 +161,7 @@
                 return;
             }
 
-            location.href = '/chats';
+            entrar();
         }).fail(function () {
             self.error('No pudimos guardar tus datos. Probá de nuevo.');
         }).always(function () {

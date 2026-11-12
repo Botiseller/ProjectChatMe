@@ -115,6 +115,29 @@ namespace WebFront
                         "~/Scripts" + Common.Utility.Helper.getVersionScript() + "/Sammy/Main.Sammy.js"
            ));
 
+            /* Widget (Views/_WidgetLayout.cshtml): va dentro de un iframe en el sitio de cada negocio, asi que lleva solo
+               lo que usa la conversacion y no el tema entero (datatables, select2, summernote, excel...). vendors.bundle
+               va igual porque es el que trae jQuery. */
+            bundles.Add(new ScriptBundle("~/javascripts/widget").Include(
+                        "~/Js/vendors.bundle.js",
+                        "~/Js/notifications/toastr/toastr.js",
+                        "~/Js/moment/moment.js",
+                        "~/Js/jquery.base64.js",
+                        "~/Js/signalr/jquery.signalR-2.4.3.js",
+                        "~/Js/loader/loader.js",
+                        "~/Scripts" + Common.Utility.Helper.getVersionScript() + "/Factorys/FactoryAuthentication.js",
+                        "~/Scripts" + Common.Utility.Helper.getVersionScript() + "/Factorys/FactoryChat.js",
+                        "~/Scripts" + Common.Utility.Helper.getVersionScript() + "/Factorys/FactoryWidget.js"
+            ));
+
+            bundles.Add(new StyleBundle("~/estilo/widget").Include(
+                "~/Css" + Common.Utility.Helper.getVersionScript() + "/vendors.bundle.css",
+                "~/Css" + Common.Utility.Helper.getVersionScript() + "/notifications/toastr/toastr.css",
+                "~/Content" + Common.Utility.Helper.getVersionScript() + "/site/tokens.css",
+                "~/Content" + Common.Utility.Helper.getVersionScript() + "/site/styles.css",
+                "~/Content" + Common.Utility.Helper.getVersionScript() + "/site/widget.css"
+            ));
+
             /* Linq */
             bundles.Add(new ScriptBundle("~/javascripts/linq").Include(
                          "~/Js/linq/linq.js"

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Business.Dto.Dtos.Apis;
 using Business.Dto.Dtos.Authentication;
 using Business.Dto.Dtos.Chats;
@@ -16,6 +17,8 @@ namespace Business.CallAPI.Services
         public ChatCall chat = new ChatCall();
 
         public UserCall user = new UserCall();
+        public WidgetCall widget = new WidgetCall();
+        public DerivationCall derivation = new DerivationCall();
 
         public MiddlewareChatMeService()
         {
@@ -24,6 +27,8 @@ namespace Business.CallAPI.Services
             shop.createEnvironment(webApiChatMe);
             chat.createEnvironment(webApiChatMe);
             user.createEnvironment(webApiChatMe);
+            widget.createEnvironment(webApiChatMe);
+            derivation.createEnvironment(webApiChatMe);
         }
 
         #region "Authentication"
@@ -299,7 +304,130 @@ namespace Business.CallAPI.Services
 
         #endregion
 
+        #region "Widget"
 
+        public class WidgetCall
+        {
+            HttpClientWrapper webApiChatMe = new HttpClientWrapper();
+            public void createEnvironment(HttpClientWrapper _webApiChatMe)
+            {
+                webApiChatMe = _webApiChatMe;
+            }
+
+            //RenewCredential: el widget se pide antes de que haya nadie logueado, y sin identidad en el hilo
+            //HttpClientMessageHandnler no manda el X-ClientCode del que el API saca la conexion a la base. Ojo que pisa
+            //el principal del hilo: en el mismo request, lo que necesite al usuario va antes que esto.
+            public Widget Get(Guid id)
+            {
+                return webApiChatMe.Call<Widget>(() => new MethodParameters
+                {
+                    Action = "Get",
+                    Controller = "Widget",
+                    Params = new { id },
+                    Anonymous = AnonymousType.RenewCredential
+                });
+
+            }
+
+            public Chat Open(Guid id)
+            {
+                return webApiChatMe.CallPost<Chat>(() => new MethodParameters
+                {
+                    Action = "Open",
+                    Controller = "Widget",
+                    Params = id
+                });
+
+            }
+
+            public List<Widget> GetByShop(int shopId)
+            {
+                return webApiChatMe.Call<List<Widget>>(() => new MethodParameters
+                {
+                    Action = "GetByShop",
+                    Controller = "Widget",
+                    Params = new { shopId }
+                });
+
+            }
+
+            public Widget Save(Widget widget)
+            {
+                return webApiChatMe.CallPost<Widget>(() => new MethodParameters
+                {
+                    Action = "Save",
+                    Controller = "Widget",
+                    Params = widget
+                });
+
+            }
+
+            public void Delete(Widget widget)
+            {
+                webApiChatMe.CallPost<object>(() => new MethodParameters
+                {
+                    Action = "Delete",
+                    Controller = "Widget",
+                    Params = widget
+                });
+
+            }
+
+        }
+
+        #endregion
+
+        #region "Derivation"
+
+        public class DerivationCall
+        {
+            HttpClientWrapper webApiChatMe = new HttpClientWrapper();
+            public void createEnvironment(HttpClientWrapper _webApiChatMe)
+            {
+                webApiChatMe = _webApiChatMe;
+            }
+
+            public Guid Create(AuthenticationDto derivation)
+            {
+                return webApiChatMe.CallPost<Guid>(() => new MethodParameters
+                {
+                    Action = "Create",
+                    Controller = "Derivation",
+                    Params = derivation
+                });
+
+            }
+
+            public List<Derivation> GetByShop(int shopId, DateTime from, DateTime to)
+            {
+                return webApiChatMe.Call<List<Derivation>>(() => new MethodParameters
+                {
+                    Action = "GetByShop",
+                    Controller = "Derivation",
+                    //Las fechas en ISO: sueltas, Flurl las escribe como MM/dd/yyyy y el API podria leerlas al reves
+                    //segun la cultura del servidor.
+                    Params = new { shopId, from = from.ToString("s"), to = to.ToString("s") }
+                });
+
+            }
+
+            //RenewCredential, como Widget.Get: el link se abre antes de que haya nadie logueado, y sin identidad en el hilo
+            //no viaja el X-ClientCode del que el API saca la conexion a la base.
+            public Derivation Open(Guid id)
+            {
+                return webApiChatMe.CallPost<Derivation>(() => new MethodParameters
+                {
+                    Action = "Open",
+                    Controller = "Derivation",
+                    Params = id,
+                    Anonymous = AnonymousType.RenewCredential
+                });
+
+            }
+
+        }
+
+        #endregion
 
     }
 }
