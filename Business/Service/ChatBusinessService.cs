@@ -181,7 +181,19 @@ namespace Business.Service
         private void SendWebhook(Chat c, string field, MessageDetail detail, int messageId, SendMessageButtonDto button) {
             if (c?.Shop?.Provider?.Applications != null) {
                 //Adentro del if: un negocio sin proveedor no tiene a quien avisar, y afuera rompia por Provider null.
-                var ExternalUser = new UserBusinessService().getExternalId(c.User.UsuarioId, c.Shop.Provider.Id);
+                var users = new UserBusinessService();
+                var ExternalUser = users.getExternalId(c.User.UsuarioId, c.Shop.Provider.Id);
+
+                //Quien entro por la web (login por SMS o widget) no viene de ningun proveedor y no tiene id externo. Se le
+                //genera uno con el mismo formato que usa Botiseller, porque es con lo que el proveedor identifica al
+                //contacto y con lo que despues le responde. Si mas adelante entra desde WhatsApp, Loggin lo reemplaza
+                //por el id real del lead. Va aca y no al loguearse porque recien con el chat se sabe el negocio, y con
+                //el, el proveedor.
+                if (string.IsNullOrEmpty(ExternalUser))
+                {
+                    ExternalUser = Guid.NewGuid().ToString();
+                    users.updateProviderData(ExternalUser, c.Shop.Provider.Id, c.User.UsuarioId);
+                }
                 foreach (var app in c.Shop.Provider.Applications.Where(x => x.Available).ToList())
                 {
                     var url = app.WebhookUrl;
