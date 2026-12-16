@@ -13,13 +13,13 @@ namespace Common.Mail
         public bool SendMail(MailConfiguracion mailConfiguracion)
         {
             bool enviado = true;
-
+            const string apiKey = "9B8E8FC0B7E76AA35E4627EF7B263FF30A18E5294A9EE83B094A87BC138CDDDDC5C01E810F5786B052825B1B308B354C5C10AE3FE5C3E03286DD56B79389B9D0BBA114195222B5B7";
             MailRequest mailRequest = new MailRequest();
 
             try
             {
                 //Va cifrada con CryptoHelper para que la key de SendGrid no quede en claro en el repo.
-                string uiKey = CryptoHelper.DecryptStringToString("9B8E8FC0B7E76AA35E4627EF7B263FF30A18E5294A9EE83B094A87BC138CDDDDC5C01E810F5786B052825B1B308B354C5C10AE3FE5C3E03286DD56B79389B9D0BBA114195222B5B7");
+                string uiKey = CryptoHelper.DecryptStringToString(apiKey);
 
                 Dictionary<string, string> headerParams = new Dictionary<string, string>();
                 headerParams.Add("Authorization", "Bearer " + uiKey);
